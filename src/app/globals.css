@@ -1,26 +1,338 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   GBSTech Incorporated — Quiet Luxury Glassmorphism Design System
+   Three-layer depth model: Atmosphere -> Diffusion -> Glass Surfaces
+   ============================================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Background Palette (Warm Neutrals) */
+  --bg-cream: #f5f0e8;
+  --bg-sage-light: #e8ede3;
+  --bg-sage: #dce8dc;
+
+  /* Text System (Warm Deep Green Near-Blacks — never #000 or #333) */
+  --ink-primary: #1a2e1f;
+  --ink-secondary: #3d4f3f;
+  --ink-muted: #5a6c5c;
+  --ink-subtle: #7a8c7c;
+
+  /* Single Vivid Accent */
+  --accent: #6b4eff;
+  --accent-hover: #5038e0;
+  --accent-tint: rgba(107, 78, 255, 0.1);
+  --accent-border: rgba(107, 78, 255, 0.25);
+
+  /* Supporting Chart/Tag Colors ONLY */
+  --data-green: #3ab07a;
+  --data-amber: #f59e0b;
+  --data-pink: #e879f9;
+
+  /* Glass Borders & Shadows */
+  --glass-border-strong: rgba(255, 255, 255, 0.68);
+  --glass-border-mid: rgba(255, 255, 255, 0.55);
+  --glass-border-light: rgba(255, 255, 255, 0.42);
+  --status-danger: #b91c1c;
+  --status-danger-bg: rgba(254, 242, 242, 0.85);
+  --status-success: #15803d;
+
+  accent-color: var(--accent);
+  scroll-padding-top: 6rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-tint: var(--accent-tint);
+  --color-data-green: var(--data-green);
+  --color-data-amber: var(--data-amber);
+  --color-data-pink: var(--data-pink);
+  --color-status-danger: var(--status-danger);
+  --color-status-success: var(--status-success);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif-display: var(--font-dm-serif), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
   }
 }
 
+/* Layer 1 (Atmosphere): Warm champagne-to-sage directional light field */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 80% 10%, rgba(180, 210, 185, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 15% 85%, rgba(210, 195, 170, 0.4) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 45% at 55% 45%, rgba(107, 78, 255, 0.06) 0%, transparent 65%),
+    linear-gradient(160deg, #f5f0e8 0%, #e8ede3 45%, #dce8dc 100%);
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  text-align: start;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif-display);
+}
+
+/* Layer 3 (Surface): Three calibrated Glassmorphism tiers */
+.glass-strong {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+    0 8px 32px rgba(26, 46, 31, 0.06),
+    0 2px 8px rgba(26, 46, 31, 0.04);
+}
+
+.glass-mid {
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(26, 46, 31, 0.05);
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.glass-mid-interactive:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 14px 34px rgba(26, 46, 31, 0.09);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 12px rgba(26, 46, 31, 0.04);
+}
+
+/* Calibrated Glassmorphism Button Hierarchy */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow:
+    0 6px 20px rgba(107, 78, 255, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--accent-hover);
+  box-shadow: 0 12px 32px rgba(107, 78, 255, 0.38);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ink-primary);
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.btn-accent-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  background: rgba(107, 78, 255, 0.1);
+  color: var(--accent);
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(107, 78, 255, 0.25);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.btn-accent-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(107, 78, 255, 0.16);
+}
+
+/* Signature On-Load Data Reveal Animations */
+
+.spend-bar {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: growBar 0.95s cubic-bezier(0.4, 0, 0.2, 1) var(--bar-delay, 0.35s) forwards;
+}
+
+@keyframes growBar {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.goal-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: extendGoal 1.05s cubic-bezier(0.4, 0, 0.2, 1) var(--goal-delay, 0.4s) forwards;
+}
+
+@keyframes extendGoal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spend-bar {
+    animation: none !important;
+    transform: scaleY(1);
+  }
+  .goal-fill {
+    animation: none !important;
+    transform: scaleX(1);
+  }
+  .glass-mid,
+  .glass-mid-interactive:hover,
+  .btn-primary,
+  .btn-ghost,
+  .btn-accent-ghost {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Accessible focus rings */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modality & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(26, 46, 31, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.native-dialog {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.22s,
+      overlay 0.22s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.native-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    dialog.native-dialog[open] {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* Accessible Form Validation */
+.gbs-field-error {
+  display: none;
+  color: var(--status-danger);
+}
+
+:is(.gbs-input:user-invalid, .gbs-input.user-invalid-fallback) {
+  border-color: var(--status-danger);
+  background-color: var(--status-danger-bg);
+}
+
+:is(.gbs-input:user-invalid, .gbs-input.user-invalid-fallback) ~ .gbs-field-error {
+  display: flex;
+}
+
+:is(.gbs-input:user-valid, .gbs-input.user-valid-fallback) {
+  border-color: var(--status-success);
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }

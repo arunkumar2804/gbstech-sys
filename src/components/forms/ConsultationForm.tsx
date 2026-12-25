@@ -206,7 +206,7 @@ export function ConsultationForm({
                 minLength={2}
                 autoComplete="name"
                 data-error={nameErrorId}
-                placeholder="Jordan Taylor"
+                placeholder="Arun Kumar"
                 className="gbs-input min-h-12 w-full rounded-xl border border-ink-primary/15 bg-white/65 px-4 py-3 text-[max(1rem,1em)] text-ink-primary placeholder:text-ink-subtle transition-colors"
               />
               <div id={nameErrorId} className="gbs-field-error items-center gap-1.5 pt-1 text-xs font-medium">
@@ -236,7 +236,7 @@ export function ConsultationForm({
                 spellCheck={false}
                 aria-describedby={emailHintId}
                 data-error={emailErrorId}
-                placeholder="jordan@company.com"
+                placeholder="arun@company.com"
                 className="gbs-input min-h-12 w-full rounded-xl border border-ink-primary/15 bg-white/65 px-4 py-3 text-[max(1rem,1em)] text-ink-primary placeholder:text-ink-subtle transition-colors"
               />
               <div id={emailErrorId} className="gbs-field-error items-center gap-1.5 pt-1 text-xs font-medium">
@@ -257,7 +257,7 @@ export function ConsultationForm({
                   name="company"
                   type="text"
                   autoComplete="organization"
-                  placeholder="Acme Corporation"
+                  placeholder="ABC corporation"
                   className="min-h-12 w-full rounded-xl border border-ink-primary/15 bg-white/65 px-4 py-3 text-[max(1rem,1em)] text-ink-primary placeholder:text-ink-subtle transition-colors"
                 />
               </div>

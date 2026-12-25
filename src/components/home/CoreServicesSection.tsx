@@ -72,7 +72,7 @@ export function CoreServicesSection() {
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all sm:text-[13px] ${
                   isSelected
-                    ? "bg-accent text-white shadow-[0_6px_18px_rgba(107,78,255,0.3)]"
+                    ? "bg-accent text-white shadow-[0_6px_18px_rgba(33,108,216,0.3)]"
                     : "text-ink-secondary hover:bg-white/55 hover:text-ink-primary"
                 }`}
               >

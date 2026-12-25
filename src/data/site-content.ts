@@ -258,7 +258,7 @@ export const HOME_CONTENT = {
         title: "Modernize with confidence.",
         description: "Adapt your technology environment to meet changing business demands.",
         percentage: 94,
-        color: "#6B4EFF",
+        color: "#216cd8",
       },
       {
         title: "Operate with greater efficiency.",
@@ -276,7 +276,7 @@ export const HOME_CONTENT = {
         title: "Build for the future.",
         description: "Create technology foundations that evolve alongside your organization.",
         percentage: 96,
-        color: "#6B4EFF",
+        color: "#216cd8",
       },
     ],
     velocityBars: [

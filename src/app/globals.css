@@ -20,10 +20,10 @@
   --ink-subtle: #7a8c7c;
 
   /* Single Vivid Accent */
-  --accent: #6b4eff;
-  --accent-hover: #5038e0;
-  --accent-tint: rgba(107, 78, 255, 0.1);
-  --accent-border: rgba(107, 78, 255, 0.25);
+  --accent: #216cd8;
+  --accent-hover: #1a57b0;
+  --accent-tint: rgba(33, 108, 216, 0.1);
+  --accent-border: rgba(33, 108, 216, 0.25);
 
   /* Supporting Chart/Tag Colors ONLY */
   --data-green: #3ab07a;
@@ -74,7 +74,7 @@ body {
   background-image:
     radial-gradient(ellipse 70% 60% at 80% 10%, rgba(180, 210, 185, 0.55) 0%, transparent 60%),
     radial-gradient(ellipse 50% 70% at 15% 85%, rgba(210, 195, 170, 0.4) 0%, transparent 55%),
-    radial-gradient(ellipse 45% 45% at 55% 45%, rgba(107, 78, 255, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 45% at 55% 45%, rgba(33, 108, 216, 0.06) 0%, transparent 65%),
     linear-gradient(160deg, #f5f0e8 0%, #e8ede3 45%, #dce8dc 100%);
   background-attachment: fixed;
   color: var(--ink-primary);
@@ -155,7 +155,7 @@ p {
   font-size: 14px;
   font-weight: 500;
   box-shadow:
-    0 6px 20px rgba(107, 78, 255, 0.32),
+    0 6px 20px rgba(33, 108, 216, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
@@ -163,7 +163,7 @@ p {
 .btn-primary:hover {
   transform: translateY(-2px);
   background: var(--accent-hover);
-  box-shadow: 0 12px 32px rgba(107, 78, 255, 0.38);
+  box-shadow: 0 12px 32px rgba(33, 108, 216, 0.38);
 }
 
 .btn-ghost {
@@ -196,19 +196,19 @@ p {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  background: rgba(107, 78, 255, 0.1);
+  background: rgba(33, 108, 216, 0.1);
   color: var(--accent);
   padding: 11px 20px;
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
-  border: 1px solid rgba(107, 78, 255, 0.25);
+  border: 1px solid rgba(33, 108, 216, 0.25);
   transition: transform 180ms ease, background-color 180ms ease;
 }
 
 .btn-accent-ghost:hover {
   transform: translateY(-2px);
-  background: rgba(107, 78, 255, 0.16);
+  background: rgba(33, 108, 216, 0.16);
 }
 
 /* Signature On-Load Data Reveal Animations */

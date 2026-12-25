@@ -61,7 +61,7 @@ export function BentoShowcase() {
                         {
                           height: `${bar.heightPercent}%`,
                           backgroundColor: bar.active
-                            ? "#6B4EFF"
+                            ? "#216cd8"
                             : "rgba(26,46,31,0.16)",
                           "--bar-delay": `${0.35 + idx * 0.06}s`,
                         } as React.CSSProperties
@@ -192,8 +192,8 @@ export function BentoShowcase() {
               >
                 <defs>
                   <linearGradient id="gbsTrendFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6B4EFF" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#6B4EFF" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#216cd8" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#216cd8" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 <path
@@ -202,12 +202,12 @@ export function BentoShowcase() {
                 />
                 <path
                   d="M8 78 C 52 72, 74 52, 118 48 C 156 44, 188 22, 252 12"
-                  stroke="#6B4EFF"
+                  stroke="#216cd8"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
                 <circle cx="118" cy="48" r="4" fill="#3AB07A" />
-                <circle cx="252" cy="12" r="4.5" fill="#6B4EFF" />
+                <circle cx="252" cy="12" r="4.5" fill="#216cd8" />
               </svg>
             </div>
           </article>

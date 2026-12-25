@@ -10,7 +10,7 @@ import { useConsultationModal } from "@/components/providers/ConsultationContext
 
 const TRACK_IMAGES = [
   "/images/service-cloud.jpg",
-  "/images/service-enterprise.jpg",
+  "/images/ref-hero-backdrop.jpg",
   "/images/service-software.jpg",
   "/images/service-cybersecurity.jpg",
 ] as const;
@@ -42,12 +42,12 @@ export function CareersClient() {
               <div className="glass-strong overflow-hidden rounded-[24px] p-3">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
                   <Image
-                    src="/images/service-devops.jpg"
-                    alt="Engineers collaborating warmly on technology systems in a bright office"
+                    src="/images/service-team.jpg"
+                    alt="GBS Tech professionals collaborating warmly around a laptop"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>

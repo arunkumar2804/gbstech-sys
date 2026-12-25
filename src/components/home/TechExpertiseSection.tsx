@@ -34,11 +34,11 @@ export function TechExpertiseSection() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[18px] border border-white/65 shadow-sm">
                 <Image
-                  src="/images/service-enterprise.jpg"
-                  alt="Enterprise technology leader reviewing integrated business systems"
+                  src="/images/ref-hero-backdrop.jpg"
+                  alt="Integrated cloud, database, security, and analytics technology platforms"
                   fill
                   sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                 />
               </div>
             </div>

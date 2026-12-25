@@ -124,11 +124,11 @@ export function ContactClient() {
             <div className="glass-mid rounded-[22px] p-6 sm:p-8">
               <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-[14px] border border-white/55">
                 <Image
-                  src="/images/ref-hero-backdrop.jpg"
-                  alt="Modern corporate architecture representing GBS Tech headquarters"
+                  src="/images/service-enterprise.jpg"
+                  alt="Modern corporate glass towers representing GBS Tech headquarters"
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
 

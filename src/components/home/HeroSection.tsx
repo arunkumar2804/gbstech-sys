@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, type PanInfo } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { HOME_CONTENT } from "@/data/site-content";
 import { useConsultationModal } from "@/components/providers/ConsultationContext";
@@ -205,7 +205,11 @@ export function HeroSection() {
               <motion.button
                 key={item.src}
                 type="button"
-                aria-label={isVisible ? `Show image ${idx + 1} of ${count}: ${item.alt}` : undefined}
+                aria-label={
+                  isVisible
+                    ? `Show ${item.label} (${idx + 1} of ${count})`
+                    : undefined
+                }
                 aria-hidden={!isVisible}
                 tabIndex={isVisible ? 0 : -1}
                 onClick={() => {
@@ -247,6 +251,49 @@ export function HeroSection() {
                     sizes="(max-width: 640px) 220px, (max-width: 1024px) 42vw, 360px"
                     className="object-cover object-center"
                   />
+
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0D1A12]/70 via-[#0D1A12]/15 to-transparent transition-opacity duration-300 ${
+                      isCenter ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+
+                  <AnimatePresence>
+                    {isCenter && (
+                      <motion.div
+                        key={`label-${item.label}`}
+                        initial={
+                          prefersReduced
+                            ? false
+                            : { opacity: 0, y: 18, scale: 0.9 }
+                        }
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={
+                          prefersReduced
+                            ? undefined
+                            : { opacity: 0, y: 10, scale: 0.94 }
+                        }
+                        transition={{
+                          type: "spring",
+                          stiffness: 280,
+                          damping: 22,
+                          delay: 0.06,
+                        }}
+                        className="pointer-events-none absolute inset-x-3 bottom-3.5 flex justify-center sm:bottom-4"
+                      >
+                        <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/95 bg-white/88 px-4 py-2 shadow-[0_12px_30px_rgba(13,26,18,0.28),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-md sm:px-5 sm:py-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 shrink-0 rounded-full bg-accent"
+                          />
+                          <span className="truncate font-serif-display text-[clamp(16px,2vw,22px)] italic leading-none tracking-[-0.01em] text-ink-primary">
+                            {item.label}
+                          </span>
+                        </span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </motion.button>
             );
@@ -329,7 +376,7 @@ export function HeroSection() {
 
         <p className="visually-hidden" role="status" aria-live="polite">
           {userNavigated
-            ? `Image ${activeIndex + 1} of ${count}: ${activeImage.alt}`
+            ? `${activeImage.label}, image ${activeIndex + 1} of ${count}`
             : ""}
         </p>
       </motion.div>

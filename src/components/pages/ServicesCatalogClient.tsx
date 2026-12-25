@@ -40,14 +40,14 @@ export function ServicesCatalogClient() {
           <div className="lg:col-span-6">
             <Reveal delay={0.08}>
               <div className="glass-strong overflow-hidden rounded-[24px] p-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px]">
                   <Image
-                    src="/images/service-cloud.jpg"
-                    alt="Frosted architectural layers representing flexible business technology solutions"
+                    src="/images/services-cover.jpg"
+                    alt="Interlocking glowing digital gears showcasing GBS Tech IT services"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
@@ -169,11 +169,11 @@ export function ServicesCatalogClient() {
               <div className="space-y-5 lg:col-span-6">
                 <div className="relative aspect-[21/9] w-full overflow-hidden rounded-[16px] border border-white/60">
                   <Image
-                    src="/images/service-enterprise.jpg"
-                    alt="Enterprise business leader reviewing integrated technology systems"
+                    src="/images/ref-hero-backdrop.jpg"
+                    alt="Integrated cloud, database, security, and analytics technology stack"
                     fill
                     sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover object-top"
+                    className="object-cover object-center"
                   />
                 </div>
                 <ul className="flex flex-wrap gap-2">

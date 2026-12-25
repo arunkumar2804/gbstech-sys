@@ -33,14 +33,14 @@ export function AboutClient() {
           <div className="lg:col-span-6">
             <Reveal delay={0.08}>
               <div className="glass-strong overflow-hidden rounded-[24px] p-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[16px]">
                   <Image
-                    src="/images/service-team.jpg"
-                    alt="GBS Tech consulting and engineering team collaborating in a bright office"
+                    src="/images/about-hero.jpg"
+                    alt="GBS Tech professionals collaborating over global network dashboards in a data center"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>

@@ -183,36 +183,44 @@ export const HOME_CONTENT = {
     secondaryCta: "Connect with Our Experts",
     galleryImages: [
       {
+        label: "Cloud Computing",
         src: "/images/service-cloud.jpg",
-        alt: "Cloud infrastructure and scalable digital environments",
+        alt: "Hand holding a glowing glass cloud representing scalable cloud infrastructure",
       },
       {
+        label: "IT Consulting",
         src: "/images/hero-consulting.jpg",
         alt: "IT consulting leaders collaborating on enterprise strategy",
       },
       {
+        label: "DevOps",
         src: "/images/service-devops.jpg",
-        alt: "DevOps engineering pipelines and continuous delivery workflows",
+        alt: "Glowing infinity pipeline inside a data center representing DevOps automation",
       },
       {
+        label: "Web Development",
         src: "/images/service-software.jpg",
-        alt: "Modern web engineering and software product development",
+        alt: "Software engineer writing code for modern web applications",
       },
       {
+        label: "Cyber Security",
         src: "/images/service-cybersecurity.jpg",
-        alt: "Enterprise cyber security architecture and zero-trust resilience",
+        alt: "Glowing digital shield and lock representing cyber security resilience",
       },
       {
-        src: "/images/service-enterprise.jpg",
-        alt: "Enterprise SAP S/4HANA systems and integration planning",
-      },
-      {
-        src: "/images/service-team.jpg",
-        alt: "GBS Tech consulting and engineering team collaboration",
-      },
-      {
+        label: "SAP Services",
         src: "/images/ref-hero-backdrop.jpg",
-        alt: "Contemporary glass corporate architecture representing GBS Tech",
+        alt: "Digital cloud, database, security, and analytics dashboard representing SAP S/4HANA solutions",
+      },
+      {
+        label: "Skilled Teams",
+        src: "/images/service-team.jpg",
+        alt: "GBS Tech consulting and engineering team collaborating around a laptop",
+      },
+      {
+        label: "Enterprise Scale",
+        src: "/images/service-enterprise.jpg",
+        alt: "Modern glass corporate towers representing GBS Tech enterprise delivery",
       },
     ],
     miniStats: [
@@ -717,8 +725,8 @@ export const SERVICE_DETAILS: ServiceDetailPageContent[] = [
     overviewServiceDescription:
       "Support enterprise transformation through SAP data migration, validation, cutover and specialized consulting expertise.",
     icon: "database",
-    imageSrc: "/images/service-enterprise.jpg",
-    imageAlt: "Business leader reviewing SAP enterprise transformation data",
+    imageSrc: "/images/ref-hero-backdrop.jpg",
+    imageAlt: "Laptop displaying glowing cloud, database, security, and analytics panels representing SAP S/4HANA transformation",
     seoTitle: "SAP Consulting & S/4HANA Migration – GBS Tech",
     metaDescription:
       "Explore SAP S/4HANA data migration, data validation, reconciliation, cutover support and specialized SAP staffing services.",

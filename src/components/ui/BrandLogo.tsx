@@ -11,14 +11,18 @@ interface BrandLogoProps {
  */
 export function BrandLogo({ showTagline = false, className = "" }: BrandLogoProps) {
   return (
-    <span className={`inline-flex flex-col leading-none ${className}`}>
+    <span
+      className={`flex flex-col leading-none ${
+        showTagline ? "items-start" : "items-center justify-center"
+      } ${className}`}
+    >
       <Image
         src="/images/gbs-logo.png"
         alt="GBSTech"
         width={614}
         height={164}
         priority
-        className={showTagline ? "h-9 w-auto object-contain" : "h-7 w-auto object-contain sm:h-8"}
+        className={`block w-auto object-contain ${showTagline ? "h-9" : "h-7 sm:h-8"}`}
       />
       {showTagline ? (
         <span className="mt-1.5 text-[11px] font-medium text-ink-muted">

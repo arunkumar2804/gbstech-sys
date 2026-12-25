@@ -68,7 +68,7 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="GBSTech Incorporated — Home"
-            className="shrink-0 rounded-full px-1 py-0.5 transition-opacity hover:opacity-85"
+            className="inline-flex shrink-0 items-center rounded-full px-1 transition-opacity hover:opacity-85"
           >
             <BrandLogo />
           </Link>

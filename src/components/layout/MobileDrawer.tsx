@@ -55,7 +55,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
           className="flex h-full w-[min(86dvw,22rem)] flex-col overflow-y-auto rounded-[24px] border border-white/75 bg-white/85 p-6 shadow-2xl backdrop-blur-xl"
         >
           <div className="flex items-center justify-between border-b border-ink-primary/10 pb-4">
-            <Link href="/" onClick={onClose} className="rounded-lg">
+            <Link href="/" onClick={onClose} className="inline-flex items-center rounded-lg">
               <BrandLogo />
             </Link>
             <button

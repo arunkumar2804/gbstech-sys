@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { HOME_CONTENT } from "@/data/site-content";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
+import { getGsap } from "@/lib/gsap";
 import { EASE_GLASS } from "@/components/motion/primitives";
+import { AmbientBackdrop } from "@/components/motion/AmbientBackdrop";
+import { SplitWordsReveal } from "@/components/motion/ScrollText";
 
 const STACK_SPRING = {
   type: "spring" as const,
@@ -21,7 +23,6 @@ const STACK_SPRING = {
  * + Enterprise Technology Ecosystem Strip.
  */
 export function HeroSection() {
-  const { openConsultation } = useConsultationModal();
   const prefersReduced = useReducedMotion();
   const { hero, technologyExpertise } = HOME_CONTENT;
   const images = hero.galleryImages;
@@ -31,6 +32,105 @@ export function HeroSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
   const [userNavigated, setUserNavigated] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.to(".gsap-hero-intro", {
+          y: -72,
+          opacity: 0.65,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        });
+
+        gsap.to(".gsap-hero-lead", {
+          x: -70,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.75,
+          },
+        });
+
+        gsap.to(".gsap-hero-italic", {
+          x: 70,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.75,
+          },
+        });
+
+        gsap.to(".gsap-hero-carousel", {
+          y: 54,
+          scale: 0.93,
+          rotateX: 8,
+          transformPerspective: 1200,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.85,
+          },
+        });
+
+        gsap.fromTo(
+          ".gsap-hero-chip-left",
+          { y: 24, x: -16, rotate: -3 },
+          {
+            y: -120,
+            x: 28,
+            rotate: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.65,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".gsap-hero-chip-right",
+          { y: -12, x: 18, rotate: 3 },
+          {
+            y: 110,
+            x: -28,
+            rotate: -4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.85,
+            },
+          }
+        );
+      }, el);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
 
   const stepTo = useCallback(
     (nextIdx: number, fromUser = true) => {
@@ -86,14 +186,45 @@ export function HeroSection() {
   const activeImage = images[activeIndex] ?? images[0];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14 lg:px-8 lg:pt-16">
-      {/* Centered Editorial Intro (Jimo Layout) */}
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: EASE_GLASS }}
-        className="mx-auto max-w-3xl text-center"
+    <section
+      ref={sectionRef}
+      className="relative w-full overflow-x-clip px-4 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-14 lg:px-12 lg:pt-16 xl:px-16 2xl:px-20"
+    >
+      <AmbientBackdrop variant="hero" />
+
+      {/* Subtle Floating GSAP Parallax Accent Chips (Desktop Only) */}
+      <div
+        aria-hidden="true"
+        className="gsap-hero-chip-left pointer-events-none absolute left-[4%] top-[24%] z-20 hidden rounded-2xl border border-white/80 bg-white/55 px-4 py-2.5 shadow-[0_12px_28px_rgba(26,46,31,0.08)] backdrop-blur-md xl:block"
       >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-accent">
+          Since 2012
+        </p>
+        <p className="font-serif-display text-sm text-ink-primary">
+          Palatine, IL · Global
+        </p>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="gsap-hero-chip-right pointer-events-none absolute right-[4%] top-[20%] z-20 hidden rounded-2xl border border-white/80 bg-white/55 px-4 py-2.5 shadow-[0_12px_28px_rgba(26,46,31,0.08)] backdrop-blur-md xl:block"
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-accent">
+          Core Stack
+        </p>
+        <p className="font-serif-display text-sm text-ink-primary">
+          Cloud · SAP · DevOps
+        </p>
+      </div>
+
+      {/* Centered Editorial Intro (Jimo Layout) wrapped for GSAP Scroll Parallax */}
+      <div className="gsap-hero-intro will-change-transform">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: EASE_GLASS }}
+          className="mx-auto max-w-3xl text-center"
+        >
         <div className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/45 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
@@ -101,9 +232,13 @@ export function HeroSection() {
           </span>
         </div>
 
-        <h1 className="mt-5 font-serif-display text-[clamp(40px,5.6vw,68px)] leading-[1.04] tracking-[-0.025em] text-ink-primary">
-          {hero.headlineLead}{" "}
-          <em className="italic">{hero.headlineItalic}</em>
+        <h1 className="mt-5 font-serif-display text-[clamp(42px,5.8vw,74px)] leading-[1.03] tracking-[-0.025em] text-ink-primary">
+          <span className="gsap-hero-lead block will-change-transform">
+            <SplitWordsReveal text={hero.headlineLead} delay={0.05} />
+          </span>
+          <span className="gsap-hero-italic block text-accent will-change-transform">
+            <SplitWordsReveal text={hero.headlineItalic} italic delay={0.28} />
+          </span>
         </h1>
 
         <p className="mx-auto mt-5 max-w-[56ch] text-[15.5px] leading-[1.72] text-ink-muted sm:text-[17px]">
@@ -116,13 +251,9 @@ export function HeroSection() {
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
 
-          <button
-            type="button"
-            onClick={() => openConsultation()}
-            className="btn-ghost"
-          >
+          <Link href="/contact-us" className="btn-ghost">
             {hero.secondaryCta}
-          </button>
+          </Link>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted">
@@ -136,14 +267,16 @@ export function HeroSection() {
           </span>
           <span>12+ Enterprise Ecosystems</span>
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      {/* Creative Horizontal Fanned Image Stack Carousel (Images Only) */}
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.12, ease: EASE_GLASS }}
-        className="mt-10 sm:mt-14"
+      {/* Creative Horizontal Fanned Image Stack Carousel wrapped for GSAP Scroll Depth */}
+      <div className="gsap-hero-carousel will-change-transform">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: EASE_GLASS }}
+          className="mt-10 sm:mt-14"
         aria-roledescription="carousel"
         aria-label="GBS Tech Visual Showcase"
         role="region"
@@ -163,7 +296,7 @@ export function HeroSection() {
           dragElastic={0.12}
           onDragStart={() => setIsInteracting(true)}
           onDragEnd={handleDragEnd}
-          className="relative flex h-[clamp(260px,48vw,410px)] w-full cursor-grab items-center justify-center overflow-hidden py-4 select-none active:cursor-grabbing"
+          className="relative flex h-[clamp(270px,42vw,470px)] w-full cursor-grab items-center justify-center overflow-hidden py-4 select-none active:cursor-grabbing"
           style={{ touchAction: "pan-y" }}
         >
           {images.map((item, idx) => {
@@ -235,7 +368,7 @@ export function HeroSection() {
                     : undefined
                 }
                 style={{ zIndex }}
-                className={`absolute aspect-square w-[clamp(220px,42vw,360px)] overflow-hidden rounded-[26px] p-1.5 backdrop-blur-md transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent ${
+                className={`absolute aspect-square w-[clamp(230px,36vw,420px)] overflow-hidden rounded-[26px] p-1.5 backdrop-blur-md transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent ${
                   isCenter
                     ? "border-2 border-white/90 bg-white/60 shadow-[0_24px_60px_rgba(26,46,31,0.18),inset_0_1px_0_rgba(255,255,255,0.95)]"
                     : "border border-white/70 bg-white/40 shadow-[0_14px_34px_rgba(26,46,31,0.1),inset_0_1px_0_rgba(255,255,255,0.85)]"
@@ -248,7 +381,7 @@ export function HeroSection() {
                     fill
                     draggable={false}
                     priority={absOffset <= 1}
-                    sizes="(max-width: 640px) 220px, (max-width: 1024px) 42vw, 360px"
+                    sizes="(max-width: 640px) 230px, (max-width: 1024px) 36vw, 420px"
                     className="object-cover object-center"
                   />
 
@@ -379,7 +512,8 @@ export function HeroSection() {
             ? `${activeImage.label}, image ${activeIndex + 1} of ${count}`
             : ""}
         </p>
-      </motion.div>
+        </motion.div>
+      </div>
 
       {/* Enterprise Ecosystem Trust Strip */}
       <div className="mt-10 text-center sm:mt-12">

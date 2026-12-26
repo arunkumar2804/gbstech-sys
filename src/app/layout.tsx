@@ -3,10 +3,10 @@ import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 import { SITE_META } from "@/data/site-content";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { ConsultationProvider } from "@/components/providers/ConsultationContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { ConsultationModal } from "@/components/layout/ConsultationModal";
+import { ScrollCurveStrip } from "@/components/motion/ScrollCurveStrip";
+import { GlobalScrollChoreographer } from "@/components/motion/GlobalScrollChoreographer";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -42,23 +42,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col text-ink-primary selection:bg-accent-tint selection:text-accent">
         <MotionProvider>
-          <ConsultationProvider>
-            <a
-              href="#main-content"
-              className="visually-hidden fixed left-4 top-4 z-50 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-lg"
-            >
-              Skip to main content
-            </a>
+          <a
+            href="#main-content"
+            className="visually-hidden fixed left-4 top-4 z-50 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+          >
+            Skip to main content
+          </a>
 
-            <SiteHeader />
+          <SiteHeader />
 
-            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="relative z-0 flex-1 overflow-x-clip outline-none"
+          >
+            <GlobalScrollChoreographer />
+            <ScrollCurveStrip />
+            {children}
+          </main>
 
-            <SiteFooter />
-            <ConsultationModal />
-          </ConsultationProvider>
+          <SiteFooter />
         </MotionProvider>
       </body>
     </html>

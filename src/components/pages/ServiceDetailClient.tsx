@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import {
@@ -10,20 +9,21 @@ import {
 } from "@/data/site-content";
 import { DomainIcon } from "@/components/ui/IconMap";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/motion/primitives";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
+import { AmbientBackdrop } from "@/components/motion/AmbientBackdrop";
+import { MaskedImage } from "@/components/motion/MaskedImage";
 
 export function ServiceDetailClient({
   service,
 }: {
   service: ServiceDetailPageContent;
 }) {
-  const { openConsultation } = useConsultationModal();
   const otherServices = SERVICE_DETAILS.filter((s) => s.slug !== service.slug);
 
   return (
     <>
-      {/* Split Hero with Framed Service Photography */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+      {/* Split Hero with Masked Service Photography */}
+      <section className="relative w-full overflow-x-clip px-4 pb-8 pt-10 sm:px-8 sm:pt-14 lg:px-12 xl:px-16 2xl:px-20">
+        <AmbientBackdrop variant="hero" />
         <Link
           href="/services"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink-primary"
@@ -58,16 +58,14 @@ export function ServiceDetailClient({
           <div className="lg:col-span-6">
             <Reveal delay={0.08}>
               <div className="glass-strong overflow-hidden rounded-[24px] p-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
-                  <Image
-                    src={service.imageSrc}
-                    alt={service.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover"
-                  />
-                </div>
+                <MaskedImage
+                  src={service.imageSrc}
+                  alt={service.imageAlt}
+                  priority
+                  direction="center"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  containerClassName="aspect-[16/10] w-full rounded-[16px]"
+                />
               </div>
             </Reveal>
           </div>
@@ -75,7 +73,7 @@ export function ServiceDetailClient({
       </section>
 
       {/* Overview */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-8 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="glass-strong rounded-[26px] p-7 sm:p-10 lg:p-12">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -104,7 +102,7 @@ export function ServiceDetailClient({
       </section>
 
       {/* Our Capabilities */}
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-10 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="max-w-2xl space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
@@ -137,7 +135,7 @@ export function ServiceDetailClient({
 
       {/* Optional Technology Expertise Section */}
       {service.technologyGroups && service.technologyGroups.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+        <section className="w-full px-4 py-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
           <Reveal>
             <div className="glass-mid rounded-[22px] p-7 sm:p-9">
               <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
@@ -168,10 +166,10 @@ export function ServiceDetailClient({
       ) : null}
 
       {/* Business Value (Solid #1A2E1F) + Closing CTA */}
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-10 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <div className="grid gap-5 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between rounded-[24px] bg-[#1A2E1F] p-7 text-white shadow-xl sm:p-9">
+            <div className="anchor-card-sheen flex h-full flex-col justify-between rounded-[24px] bg-[#1A2E1F] p-7 text-white shadow-xl sm:p-9">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/55">
                   BUSINESS VALUE
@@ -213,16 +211,12 @@ export function ServiceDetailClient({
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => openConsultation(service.label)}
-                  className="btn-primary"
-                >
+                <Link href="/contact-us" className="btn-primary">
                   <span>{service.closingCtaLabel}</span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </button>
-                <Link href="/contact-us" className="btn-ghost">
-                  Contact Page
+                </Link>
+                <Link href="/services" className="btn-ghost">
+                  All Services
                 </Link>
               </div>
             </div>
@@ -231,7 +225,7 @@ export function ServiceDetailClient({
       </section>
 
       {/* Explore Other Services */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6 lg:px-8">
+      <section className="w-full px-4 pb-16 pt-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <div className="glass-mid rounded-[22px] p-6 sm:p-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
             Related Practices

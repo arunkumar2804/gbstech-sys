@@ -5,13 +5,11 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { COMPANY_CONTACT, SERVICE_DETAILS, SITE_META } from "@/data/site-content";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
 
 export function SiteFooter() {
-  const { openConsultation } = useConsultationModal();
 
   return (
-    <footer className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 sm:px-6 lg:px-8">
+    <footer className="w-full px-4 pb-10 pt-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
       <div className="glass-mid rounded-[24px] p-8 sm:p-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-4 lg:col-span-4">
@@ -23,13 +21,12 @@ export function SiteFooter() {
               requirements through specialized IT consulting, innovative solutions and skilled
               technology professionals since {SITE_META.foundedYear}.
             </p>
-            <button
-              type="button"
-              onClick={() => openConsultation()}
+            <Link
+              href="/contact-us"
               className="btn-accent-ghost !min-h-10 !px-4 !py-2 !text-xs"
             >
               Connect with Our Experts
-            </button>
+            </Link>
           </div>
 
           <div className="lg:col-span-2">

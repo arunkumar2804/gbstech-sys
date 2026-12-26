@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { CoreServicesSection } from "@/components/home/CoreServicesSection";
+import { ParallaxShowcaseBand } from "@/components/home/ParallaxShowcaseBand";
 import { WhoWeAreSection } from "@/components/home/WhoWeAreSection";
 import { WhyGbsSection } from "@/components/home/WhyGbsSection";
 import { BentoShowcase } from "@/components/home/BentoShowcase";
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <CoreServicesSection />
+      <ParallaxShowcaseBand />
       <WhoWeAreSection />
       <WhyGbsSection />
       <BentoShowcase />

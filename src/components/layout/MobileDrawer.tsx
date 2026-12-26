@@ -7,7 +7,6 @@ import { ArrowRight, ChevronDown, Mail, Phone, X } from "lucide-react";
 import { COMPANY_CONTACT, NAVIGATION_ITEMS } from "@/data/site-content";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { DomainIcon } from "@/components/ui/IconMap";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
 
 interface MobileDrawerProps {
   open: boolean;
@@ -18,7 +17,6 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
-  const { openConsultation } = useConsultationModal();
   const [servicesExpanded, setServicesExpanded] = useState(true);
 
   useEffect(() => {
@@ -154,17 +152,14 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
           </nav>
 
           <div className="mt-6 space-y-4 border-t border-ink-primary/10 pt-5">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                openConsultation();
-              }}
+            <Link
+              href="/contact-us"
+              onClick={onClose}
               className="btn-primary w-full"
             >
-              <span>Schedule Consultation</span>
+              <span>Get Started</span>
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </button>
+            </Link>
 
             <div className="space-y-2 rounded-2xl bg-white/55 p-4 text-xs text-ink-secondary">
               <a

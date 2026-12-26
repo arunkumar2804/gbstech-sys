@@ -67,21 +67,115 @@ html {
   }
 }
 
-/* Layer 1 (Atmosphere): Warm champagne-to-sage directional light field */
+/* Layer 1 (Atmosphere): Warm champagne-to-sage directional light field with mild motion */
 body {
   min-height: 100dvh;
   background-color: var(--bg-cream);
   background-image:
     radial-gradient(ellipse 70% 60% at 80% 10%, rgba(180, 210, 185, 0.55) 0%, transparent 60%),
     radial-gradient(ellipse 50% 70% at 15% 85%, rgba(210, 195, 170, 0.4) 0%, transparent 55%),
-    radial-gradient(ellipse 45% 45% at 55% 45%, rgba(33, 108, 216, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 45% at 55% 45%, rgba(33, 108, 216, 0.07) 0%, transparent 65%),
     linear-gradient(160deg, #f5f0e8 0%, #e8ede3 45%, #dce8dc 100%);
+  background-size: 135% 135%;
   background-attachment: fixed;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   line-height: 1.7;
   text-align: start;
   overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: atmosphereShift 24s ease-in-out infinite alternate;
+  }
+
+  .morph-blob-a {
+    border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+    animation: morphShapeA 18s ease-in-out infinite alternate;
+  }
+
+  .morph-blob-b {
+    border-radius: 42% 58% 46% 54% / 58% 42% 58% 42%;
+    animation: morphShapeB 22s ease-in-out infinite alternate;
+  }
+
+  .anchor-card-sheen {
+    background: linear-gradient(
+      135deg,
+      #1a2e1f 0%,
+      #183124 45%,
+      #162a3d 100%
+    );
+    background-size: 180% 180%;
+    animation: subtleGradientPan 16s ease-in-out infinite alternate;
+  }
+
+  .anchor-card-blue {
+    background: linear-gradient(
+      135deg,
+      #0a1d3d 0%,
+      #123c7a 48%,
+      #216cd8 100%
+    );
+    background-size: 200% 200%;
+    animation: subtleGradientPan 12s ease-in-out infinite alternate;
+  }
+}
+
+.tech-grid-pattern {
+  background-image: radial-gradient(rgba(26, 46, 31, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 15%, transparent 80%);
+}
+
+@keyframes atmosphereShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes morphShapeA {
+  0% {
+    border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 38% 62% 44% 56% / 60% 38% 62% 40%;
+    transform: rotate(10deg) scale(1.06);
+  }
+  100% {
+    border-radius: 64% 36% 52% 48% / 48% 62% 38% 52%;
+    transform: rotate(-6deg) scale(0.97);
+  }
+}
+
+@keyframes morphShapeB {
+  0% {
+    border-radius: 42% 58% 46% 54% / 58% 42% 58% 42%;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 62% 38% 58% 42% / 40% 60% 40% 60%;
+    transform: rotate(-9deg) scale(1.05);
+  }
+  100% {
+    border-radius: 48% 52% 36% 64% / 56% 44% 56% 44%;
+    transform: rotate(6deg) scale(0.98);
+  }
+}
+
+@keyframes subtleGradientPan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
 }
 
 h1, h2, h3, h4 {

@@ -11,6 +11,8 @@ import {
 } from "@/data/site-content";
 import { DomainIcon } from "@/components/ui/IconMap";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/motion/primitives";
+import { AmbientBackdrop } from "@/components/motion/AmbientBackdrop";
+import { MaskedImage } from "@/components/motion/MaskedImage";
 
 export function ServicesCatalogClient() {
   const { hero, introduction, technologyExpertise, closingCta } =
@@ -19,8 +21,9 @@ export function ServicesCatalogClient() {
 
   return (
     <>
-      {/* Section 01 — Split Hero with Framed Visual */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+      {/* Section 01 — Split Hero with Masked Visual */}
+      <section className="relative w-full overflow-x-clip px-4 pb-8 pt-12 sm:px-8 sm:pt-16 lg:px-12 xl:px-16 2xl:px-20">
+        <AmbientBackdrop variant="hero" />
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-4 lg:col-span-6">
             <Reveal>
@@ -40,16 +43,14 @@ export function ServicesCatalogClient() {
           <div className="lg:col-span-6">
             <Reveal delay={0.08}>
               <div className="glass-strong overflow-hidden rounded-[24px] p-3">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px]">
-                  <Image
-                    src="/images/services-cover.jpg"
-                    alt="Interlocking glowing digital gears showcasing GBS Tech IT services"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover object-center"
-                  />
-                </div>
+                <MaskedImage
+                  src="/images/services-cover.jpg"
+                  alt="Interlocking glowing digital gears showcasing GBS Tech IT services"
+                  priority
+                  direction="center"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  containerClassName="aspect-[4/3] w-full rounded-[16px]"
+                />
               </div>
             </Reveal>
           </div>
@@ -57,7 +58,7 @@ export function ServicesCatalogClient() {
       </section>
 
       {/* Section 02 — Introduction */}
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="glass-mid rounded-[24px] p-7 sm:p-10">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -87,7 +88,7 @@ export function ServicesCatalogClient() {
       </section>
 
       {/* Section 03 — Our Core Services with Images */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-12 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="max-w-2xl space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
@@ -147,7 +148,7 @@ export function ServicesCatalogClient() {
       </section>
 
       {/* Section 04 — Technology Expertise */}
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-8 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="glass-mid rounded-[24px] p-7 sm:p-10">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -167,15 +168,13 @@ export function ServicesCatalogClient() {
               </div>
 
               <div className="space-y-5 lg:col-span-6">
-                <div className="relative aspect-[21/9] w-full overflow-hidden rounded-[16px] border border-white/60">
-                  <Image
-                    src="/images/ref-hero-backdrop.jpg"
-                    alt="Integrated cloud, database, security, and analytics technology stack"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover object-center"
-                  />
-                </div>
+                <MaskedImage
+                  src="/images/ref-hero-backdrop.jpg"
+                  alt="Integrated cloud, database, security, and analytics technology stack"
+                  direction="left"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  containerClassName="aspect-[21/9] w-full rounded-[16px] border border-white/60"
+                />
                 <ul className="flex flex-wrap gap-2">
                   {technologies.map((tech) => (
                     <li
@@ -193,7 +192,7 @@ export function ServicesCatalogClient() {
       </section>
 
       {/* Section 05 — Closing CTA */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+      <section className="w-full px-4 pb-16 pt-8 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="glass-strong flex flex-col items-start justify-between gap-6 rounded-[26px] p-8 sm:flex-row sm:items-center sm:p-10">
             <div className="space-y-2">

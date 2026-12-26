@@ -6,7 +6,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CAREERS_CONTENT } from "@/data/site-content";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/motion/primitives";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
+import { AmbientBackdrop } from "@/components/motion/AmbientBackdrop";
+import { MaskedImage } from "@/components/motion/MaskedImage";
 
 const TRACK_IMAGES = [
   "/images/service-cloud.jpg",
@@ -16,11 +17,10 @@ const TRACK_IMAGES = [
 ] as const;
 
 export function CareersClient() {
-  const { openConsultation } = useConsultationModal();
-
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+      <section className="relative w-full overflow-x-clip px-4 pb-8 pt-12 sm:px-8 sm:pt-16 lg:px-12 xl:px-16 2xl:px-20">
+        <AmbientBackdrop variant="hero" />
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-4 lg:col-span-6">
             <Reveal>
@@ -40,23 +40,21 @@ export function CareersClient() {
           <div className="lg:col-span-6">
             <Reveal delay={0.08}>
               <div className="glass-strong overflow-hidden rounded-[24px] p-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px]">
-                  <Image
-                    src="/images/service-team.jpg"
-                    alt="GBS Tech professionals collaborating warmly around a laptop"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover object-center"
-                  />
-                </div>
+                <MaskedImage
+                  src="/images/service-team.jpg"
+                  alt="GBS Tech professionals collaborating warmly around a laptop"
+                  priority
+                  direction="center"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  containerClassName="aspect-[16/10] w-full rounded-[16px]"
+                />
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-8 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <StaggerContainer className="grid gap-5 sm:grid-cols-2">
           {CAREERS_CONTENT.tracks.map((track, idx) => (
             <StaggerItem key={track.title} className="h-full">
@@ -87,7 +85,7 @@ export function CareersClient() {
         </StaggerContainer>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+      <section className="w-full px-4 pb-16 pt-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <Reveal>
           <div className="glass-strong flex flex-col items-start justify-between gap-6 rounded-[26px] p-8 sm:flex-row sm:items-center sm:p-10">
             <div className="space-y-2">
@@ -99,16 +97,12 @@ export function CareersClient() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => openConsultation("Careers & Opportunities")}
-                className="btn-primary"
-              >
-                <span>Share Your Profile</span>
+              <Link href="/contact-us" className="btn-primary">
+                <span>{CAREERS_CONTENT.ctaLabel}</span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </button>
-              <Link href="/contact-us" className="btn-ghost">
-                {CAREERS_CONTENT.ctaLabel}
+              </Link>
+              <Link href="/services" className="btn-ghost">
+                Explore Services
               </Link>
             </div>
           </div>

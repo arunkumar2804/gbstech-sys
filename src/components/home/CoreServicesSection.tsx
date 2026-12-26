@@ -7,8 +7,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { HOME_CONTENT, SERVICE_DETAILS } from "@/data/site-content";
 import { DomainIcon } from "@/components/ui/IconMap";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
 import { EASE_GLASS, Reveal } from "@/components/motion/primitives";
+import { ScrollScrubHeadline } from "@/components/motion/ScrollText";
 
 /**
  * Section 03 — Jimo-style Centered Intro + Interactive Suite Tab Switcher
@@ -16,7 +16,6 @@ import { EASE_GLASS, Reveal } from "@/components/motion/primitives";
  */
 export function CoreServicesSection() {
   const { servicesSection } = HOME_CONTENT;
-  const { openConsultation } = useConsultationModal();
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -33,17 +32,18 @@ export function CoreServicesSection() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section className="w-full px-4 py-12 sm:px-8 sm:py-16 lg:px-12 xl:px-16 2xl:px-20">
       {/* Jimo-style Centered Section Header */}
       <Reveal>
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
             {servicesSection.eyebrow}
           </p>
-          <h2 className="mt-3 font-serif-display text-[clamp(30px,4.2vw,46px)] leading-[1.12] tracking-[-0.02em] text-ink-primary">
-            {servicesSection.headingLead}{" "}
-            <em className="italic">{servicesSection.headingItalic}</em>
-          </h2>
+          <ScrollScrubHeadline
+            lead={servicesSection.headingLead}
+            italicText={servicesSection.headingItalic}
+            className="mt-3 font-serif-display text-[clamp(30px,4.2vw,48px)] leading-[1.12] tracking-[-0.02em] text-ink-primary"
+          />
           <p className="mx-auto mt-4 max-w-[54ch] text-[15px] leading-[1.72] text-ink-muted sm:text-[16px]">
             {servicesSection.intro}
           </p>
@@ -70,12 +70,19 @@ export function CoreServicesSection() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveIndex(idx)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all sm:text-[13px] ${
+                className={`relative inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors sm:text-[13px] ${
                   isSelected
-                    ? "bg-accent text-white shadow-[0_6px_18px_rgba(33,108,216,0.3)]"
+                    ? "text-white"
                     : "text-ink-secondary hover:bg-white/55 hover:text-ink-primary"
                 }`}
               >
+                {isSelected ? (
+                  <motion.span
+                    layoutId="activeServiceTabPill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-accent shadow-[0_6px_18px_rgba(33,108,216,0.3)]"
+                  />
+                ) : null}
                 <DomainIcon name={srv.icon} className="h-3.5 w-3.5 shrink-0" />
                 <span>{srv.label}</span>
               </button>
@@ -146,25 +153,33 @@ export function CoreServicesSection() {
                     <span>Explore {activeService.label}</span>
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => openConsultation(activeService.label)}
-                    className="btn-ghost"
-                  >
-                    Consult Specialist
-                  </button>
+                  <Link href="/contact-us" className="btn-ghost">
+                    Connect with Us
+                  </Link>
                 </div>
               </div>
 
-              {/* Right Visual Stage */}
+              {/* Right Visual Stage with Masked Reveal */}
               <div className="lg:col-span-6">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-white/65 shadow-md">
+                <motion.div
+                  initial={
+                    prefersReduced
+                      ? false
+                      : { clipPath: "inset(10% 10% 10% 10% round 26px)", opacity: 0.7 }
+                  }
+                  animate={{
+                    clipPath: "inset(0% 0% 0% 0% round 22px)",
+                    opacity: 1,
+                  }}
+                  transition={{ duration: 0.55, ease: EASE_GLASS }}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-white/65 shadow-md"
+                >
                   <Image
                     src={activeService.imageSrc}
                     alt={activeService.imageAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 560px"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                   <div
                     aria-hidden="true"
@@ -178,7 +193,7 @@ export function CoreServicesSection() {
                       {activeService.shortDescription}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </motion.div>

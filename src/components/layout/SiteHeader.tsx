@@ -3,12 +3,13 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { ChevronDown, Menu } from "lucide-react";
 import { NAVIGATION_ITEMS } from "@/data/site-content";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { DomainIcon } from "@/components/ui/IconMap";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
-import { useConsultationModal } from "@/components/providers/ConsultationContext";
+import { ScrollProgressRail } from "@/components/motion/ScrollProgressRail";
 
 /**
  * Centered Floating Glass Pill Navigation (max-width 860px, sticky top 18px)
@@ -16,7 +17,6 @@ import { useConsultationModal } from "@/components/providers/ConsultationContext
  */
 export function SiteHeader() {
   const pathname = usePathname();
-  const { openConsultation } = useConsultationModal();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -60,7 +60,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-[18px] z-40 mx-auto w-full max-w-[892px] px-4">
+      <header className="sticky top-[14px] z-40 mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <nav
           aria-label="Primary"
           className="glass-strong flex w-full items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-5"
@@ -95,12 +95,19 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
-                        className={`inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors ${
+                        className={`relative inline-flex min-h-9 items-center rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
                           isActive
-                            ? "bg-white/65 font-semibold text-ink-primary"
+                            ? "font-semibold text-ink-primary"
                             : "text-ink-muted hover:bg-white/50 hover:text-ink-primary"
                         }`}
                       >
+                        {isActive ? (
+                          <motion.span
+                            layoutId="activeNavPill"
+                            transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                            className="absolute inset-0 -z-10 rounded-full bg-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(26,46,31,0.06)]"
+                          />
+                        ) : null}
                         {item.label}
                       </Link>
                       <button
@@ -174,12 +181,19 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`inline-flex min-h-9 items-center rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
+                    className={`relative inline-flex min-h-9 items-center rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
                       isActive
-                        ? "bg-white/65 font-semibold text-ink-primary"
+                        ? "font-semibold text-ink-primary"
                         : "text-ink-muted hover:bg-white/50 hover:text-ink-primary"
                     }`}
                   >
+                    {isActive ? (
+                      <motion.span
+                        layoutId="activeNavPill"
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(26,46,31,0.06)]"
+                      />
+                    ) : null}
                     {item.label}
                   </Link>
                 </li>
@@ -188,13 +202,12 @@ export function SiteHeader() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => openConsultation()}
+            <Link
+              href="/contact-us"
               className="btn-primary !min-h-9 !rounded-full !px-4 !py-2 !text-[13px]"
             >
               Get Started
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -207,6 +220,7 @@ export function SiteHeader() {
             </button>
           </div>
         </nav>
+        <ScrollProgressRail />
       </header>
 
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />

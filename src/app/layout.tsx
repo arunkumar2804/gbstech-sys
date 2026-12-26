@@ -7,7 +7,6 @@ import { ConsultationProvider } from "@/components/providers/ConsultationContext
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ConsultationModal } from "@/components/layout/ConsultationModal";
-import { MobileBetaNotice } from "@/components/layout/MobileBetaNotice";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -42,28 +41,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="color-scheme" content="light" />
       </head>
       <body className="flex min-h-full flex-col text-ink-primary selection:bg-accent-tint selection:text-accent">
-        <MobileBetaNotice />
-        <div className="hidden md:flex md:flex-1 md:flex-col">
-          <MotionProvider>
-            <ConsultationProvider>
-              <a
-                href="#main-content"
-                className="visually-hidden fixed left-4 top-4 z-50 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-lg"
-              >
-                Skip to main content
-              </a>
+        <MotionProvider>
+          <ConsultationProvider>
+            <a
+              href="#main-content"
+              className="visually-hidden fixed left-4 top-4 z-50 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+            >
+              Skip to main content
+            </a>
 
-              <SiteHeader />
+            <SiteHeader />
 
-              <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-                {children}
-              </main>
+            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
 
-              <SiteFooter />
-              <ConsultationModal />
-            </ConsultationProvider>
-          </MotionProvider>
-        </div>
+            <SiteFooter />
+            <ConsultationModal />
+          </ConsultationProvider>
+        </MotionProvider>
       </body>
     </html>
   );
